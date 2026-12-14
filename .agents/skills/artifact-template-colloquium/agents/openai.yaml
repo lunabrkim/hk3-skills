@@ -1,0 +1,7 @@
+interface:
+  display_name: "Colloquium 포스터"
+  short_description: "Create images with the Colloquium 포스터 template"
+  icon_large: "./assets/preview.png"
+  default_prompt: "Use $artifact-template-colloquium to create an image with this template."
+policy:
+  allow_implicit_invocation: true
