@@ -1,6 +1,6 @@
 # 안양대학교 HK3.0사업단 콜로키움 제작 안내
 
-제35회 콜로키움의 디자인과 편집 기준으로 포스터와 자료집을 만드는 **Codex 공용 양식**이다.
+제35회 콜로키움의 디자인과 편집 기준으로 포스터, 자료집, 다운로드 QR코드를 만드는 **Codex 공용 양식**이다.
 
 **[양식 한 번에 내려받기 ZIP](https://github.com/lunabrkim/hk3-skills/archive/refs/heads/main.zip)**　·　[포스터 예시 PDF](.agents/skills/artifact-template-colloquium/assets/approved-poster.pdf)
 
@@ -8,13 +8,14 @@
 | --- | --- | --- |
 | [포스터](#포스터-만들기) | 행사 일정, 발표 순서, 원본 사진 | 홍보용 PNG와 인쇄용 PDF |
 | [자료집](#자료집-만들기) | 확정 포스터 PDF, 발표 원고, 표지용 사진 | 목차와 간지가 있는 A4 양면 인쇄용 PDF |
+| [자료집 QR코드](#자료집-qr코드-만들기) | 자료집 공유 주소, 행사 정보 | QR 이미지와 A4 안내문 |
 
 > [!IMPORTANT]
 > **누구나 볼 수 있는 공개 저장소다.** 이곳에는 제작 양식과 사용 지침만 공유한다. 미발표 논문, 개인정보, 연구단 내부 문서와 이를 포함한 결과물은 GitHub에 올리지 않는다. 오류를 문의할 때도 원고나 화면 캡처에 비공개 정보가 있는지 확인한다.
 
 ## 처음 사용하는 경우
 
-1. **양식을 받는다.** 위의 ZIP을 내려받아 압축을 푼다. 포스터와 자료집 양식이 모두 들어 있다. GitHub Desktop 설치나 새 저장소 개설은 필요 없다.
+1. **양식을 받는다.** 위의 ZIP을 내려받아 압축을 푼다. 세 가지 양식이 모두 들어 있다. GitHub Desktop 설치나 새 저장소 개설은 필요 없다.
 2. **작업 폴더를 따로 만든다.** 예를 들어 내 컴퓨터의 문서 폴더에 `제36회_콜로키움`을 만들고 그 안에 압축을 푼 `hk3-skills-main` 폴더를 둔다. 같은 위치에 `행사자료`와 `결과물` 폴더를 만든다. 원고와 사진은 `행사자료`에만 넣는다.
 3. **Codex에서 연다.** 컴퓨터에 설치한 Codex에서 `제36회_콜로키움` 폴더를 프로젝트로 연다. 아래에서 원하는 요청문을 복사해 새 대화에 붙여 넣는다. 회차와 대괄호 안의 내용은 이번 행사에 맞게 바꾼다.
 4. **결과물을 확인한다.** 작업이 끝나면 `결과물` 폴더에서 파일을 연다. GitHub에 다시 올리는 단계는 없다.
@@ -71,6 +72,24 @@ hk3-skills-main/.agents/skills/colloquium-booklet/SKILL.md를 읽고
 - [ ] 목차의 쪽 번호와 링크가 각 간지에 맞고 슬라이드는 한 면에 최대 두 장씩 배치됐다.
 - [ ] 최종본에 ‘원고 수록 예정’ 문구와 불필요한 개인정보가 남아 있지 않다.
 
+## 자료집 QR코드 만들기
+
+자료집을 보관한 서비스에서 **공유 → 링크 복사**를 선택한다. QR코드를 만들면 기존 주소로 연결되며, 파일의 공유 권한은 그대로 유지된다. 주소와 결과물은 개인 행사 폴더에서만 관리한다.
+
+```text
+hk3-skills-main/.agents/skills/colloquium-qr/SKILL.md를 읽고
+자료집 다운로드용 QR코드 PNG와 행사장에 붙일 A4 안내문 PDF를 만들어줘.
+행사자료 폴더의 최종 PDF에서 쪽수와 용량을 확인하고 두 QR코드를 판독해줘.
+자료집을 새로 올리거나 공유 권한을 변경하지 말아줘.
+
+행사명  [연구단명과 회차]
+주제  [행사 주제]
+하단 문구  [날짜와 공동 행사명]
+자료집 주소  [공유 메뉴에서 복사한 링크]
+```
+
+인쇄 전 휴대전화로 스캔해 참가자에게 허용한 범위에서 최신 자료집이 열리고 저장되는지 확인한다. 파일을 교체해 주소가 바뀌면 QR코드도 다시 만든다. 행사 후에는 공유 범위를 다시 확인한다.
+
 ## 자주 묻는 질문
 
 **양식 파일을 찾지 못한다고 나오면?**  
@@ -87,6 +106,7 @@ hk3-skills-main/.agents/skills/colloquium-booklet/SKILL.md를 읽고
 
 - [포스터 제작 지침](.agents/skills/artifact-template-colloquium/SKILL.md) · `$artifact-template-colloquium`
 - [자료집 편집 지침](.agents/skills/colloquium-booklet/SKILL.md) · `$colloquium-booklet` · [입력 예시](.agents/skills/colloquium-booklet/example.json)
+- [QR코드 제작 지침](.agents/skills/colloquium-qr/SKILL.md) · `$colloquium-qr` · [입력 예시](.agents/skills/colloquium-qr/example.json)
 - [교육부 공식 로고](https://www.moe.go.kr/sub/infoRenew.do?m=060107) · [한국연구재단 공식 로고](https://www.nrf.re.kr/page/83?menuNo=83)
 
 </details>

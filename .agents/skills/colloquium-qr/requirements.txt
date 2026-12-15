@@ -1,0 +1,4 @@
+PyMuPDF>=1.26.6,<2
+Pillow>=10
+reportlab>=4.4,<5
+zxing-cpp>=2.3,<4
