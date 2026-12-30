@@ -13,7 +13,7 @@ description: 안양대학교 HK3.0사업단 콜로키움 자료집을 제35회 �
 2. 원고의 DOCX와 PPTX는 원본을 보존하고 PDF로 변환한다. 슬라이드는 한 면에 한 장씩 내보낸다. 한자, 라틴어, 그리스어, 각주, 표와 줄 넘침을 원본과 대조한다.
 3. example.json을 작업 폴더에 복사해 행사별로 작성한다. 경로는 JSON 위치 기준이다. title은 1~2행, talks는 발표 순서대로 작성한다. short는 꼬리말용 제목이다. 미수령 원고는 file을 null로 설정한다. slides는 발표 슬라이드일 때만 true로 설정한다. 원고 자체의 쪽 번호를 제외하려면 본문·각주와 겹치지 않는지 전 페이지 확인하고 bottom에 위에서부터 잰 PDF 포인트를 입력한다. 겹치면 원본 사본에서 쪽 번호만 제거한다.
 4. photos에는 오른쪽 큰 세로 사진, 왼쪽 보조 사진 순서로 최대 두 장을 지정한다. 사진이 없으면 빈 배열로 둔다. 포스터에서 작은 사진을 확대하지 않는다. 인쇄 크기에서 300ppi를 권장한다. 안양대 포스터 기본 규격은 540×696pt다. 상단 기관명·회차와 하단 주최·후원 영역을 재사용한다. 규격이나 배치가 다르면 poster_header를 false로 하고 brand_strip에 이번 회차의 주최·후원 띠 PDF(540×93pt)를 지정한다.
-5. Python 3.10 이상, PyMuPDF 1.26.6, fonttools와 Noto CJK TTC를 사용한다. 기본 글꼴 경로는 /usr/share/fonts/opentype/noto 이며 font_dir로 변경할 수 있다. NotoSansCJK-Regular.ttc, NotoSansCJK-Bold.ttc, NotoSerifCJK-Bold.ttc가 필요하다. 저장소 루트에서 다음과 같이 실행한다. 기존 출력은 덮어쓰지 않는다.
+5. Python 3.10 이상, PyMuPDF 1.26.6, fonttools와 Noto CJK TTC를 사용한다. 기본 글꼴 경로는 /usr/share/fonts/opentype/noto 이며 font_dir 또는 환경 변수 HK3_FONT_DIR로 변경할 수 있다. NotoSansCJK-Regular.ttc, NotoSansCJK-Bold.ttc, NotoSerifCJK-Bold.ttc가 필요하다. 저장소 루트에서 다음과 같이 실행한다. 기존 출력은 덮어쓰지 않는다.
 
 ```sh
 python .agents/skills/colloquium-booklet/scripts/booklet.py /path/to/event.json /path/to/booklet.pdf
@@ -26,3 +26,8 @@ python .agents/skills/colloquium-booklet/scripts/booklet.py /path/to/event.json 
 - 원고가 추가되면 JSON을 갱신하고 전권을 다시 만든다. 모든 면을 렌더링해 사진·로고 잘림, 글자 누락, 중복 쪽 번호, 각주, 간지, 빈 면, 목차 링크 및 PDF 책갈피를 확인한다. 원고별 첫 면과 끝 면을 대조한다. 긴 제목은 의미 단위로 나눈다.
 - 제35회 검산 예시로 원고 77쪽, 58쪽, 19쪽과 슬라이드 27장을 넣으면 간지는 1·79·139·159쪽, 총 178면이다. 이 숫자를 다른 회차에 고정하지 않는다.
 - 미수령 원고가 있으면 가편집본으로 표시한다. 최종 PDF와 간지별 시작 쪽, 총 면수와 양면 인쇄 장수를 안내한다.
+
+
+## Codex Cloud / 모바일
+
+준비된 환경의 `.venv/bin/python`으로 위 명령을 실행한다. 준비되지 않았다면 환경 설치 단계에서 저장소 루트의 `bash scripts/setup-cloud.sh`를 실행한다. DOCX/PPTX는 LibreOffice headless로 비공개 작업 폴더에 변환할 수 있으나 원본과 대조해야 한다. Noto CJK 글꼴에 없는 악센트 포함 그리스어·희귀 한자 등은 오류로 중단될 수 있다. 원문을 임의로 바꾸지 말고 적합한 글꼴로 별도 조판하거나 확인을 요청한다. 실제 행사 파일은 저장소 밖에 두고 GitHub에 커밋하지 않는다.

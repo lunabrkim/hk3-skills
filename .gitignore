@@ -1,0 +1,36 @@
+# Environment/caches
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+# All new event materials and results belong outside the public repo.
+# These common local work-tree directories are ignored as an extra precaution.
+/private/
+/inputs/
+/outputs/
+/event/
+/행사자료/
+/결과물/
+/work/
+# Never add new document/image content without explicit public approval.
+*.pdf
+*.docx
+*.doc
+*.pptx
+*.ppt
+*.hwp
+*.hwpx
+*.xlsx
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.zip
+# Existing tracked public template files remain tracked despite these patterns.
+*.csv
+*.tsv
+*.log
+*.json
+!.agents/skills/*/example.json
+!.agents/skills/*/artifact-template.json
