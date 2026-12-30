@@ -1,0 +1,2 @@
+-r .agents/skills/colloquium-qr/requirements.txt
+fonttools>=4.55,<5

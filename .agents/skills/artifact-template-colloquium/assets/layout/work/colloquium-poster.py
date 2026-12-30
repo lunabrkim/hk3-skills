@@ -1,5 +1,8 @@
 from pathlib import Path
 import sys
+import os
+import tempfile
+import argparse
 
 from PIL import Image, ImageFilter
 from reportlab.lib.colors import HexColor
@@ -10,11 +13,56 @@ from reportlab.pdfgen.canvas import Canvas
 
 
 ROOT = Path(__file__).resolve().parents[1]
-FONTS = Path('C:/Windows/Fonts')
-for name, filename in [
-    ('Body', 'malgun.ttf'), ('Strong', 'malgunbd.ttf'), ('Title', 'HANBatangB.ttf')
-]:
-    pdfmetrics.registerFont(TTFont(name, str(FONTS / filename)))
+# Preserve the approved Windows fonts when available. On Linux, embed a
+# Korean-face subset of Noto CJK (ReportLab cannot embed CFF TTC directly).
+FONTS = Path(os.environ.get('HK3_WINDOWS_FONT_DIR', 'C:/Windows/Fonts'))
+windows_faces = [('Body', 'malgun.ttf'), ('Strong', 'malgunbd.ttf'), ('Title', 'HANBatangB.ttf')]
+fallback = not all((FONTS / filename).is_file() for _, filename in windows_faces)
+font_temp = tempfile.TemporaryDirectory()
+if not fallback:
+    for name, filename in windows_faces:
+        pdfmetrics.registerFont(TTFont(name, str(FONTS / filename)))
+else:
+    from fontTools import subset
+    from fontTools.ttLib import TTFont as FTFont, newTable
+    from fontTools.pens.ttGlyphPen import TTGlyphPen
+    from fontTools.pens.cu2quPen import Cu2QuPen
+
+    font_dir = Path(os.environ.get('HK3_FONT_DIR', '/usr/share/fonts/opentype/noto'))
+    # The poster is a source template: include all event text in this file
+    # before running it. Missing glyphs still fail explicitly in write().
+    characters = Path(__file__).read_text(encoding='utf-8')
+    for name, family in [('Body', 'SansCJK-Regular'), ('Strong', 'SansCJK-Bold'),
+                         ('Title', 'SerifCJK-Bold')]:
+        path = font_dir / ('Noto' + family + '.ttc')
+        if not path.is_file():
+            raise FileNotFoundError(f'{path}: run bash scripts/setup-cloud.sh or set HK3_FONT_DIR')
+        ft = FTFont(path, fontNumber=1)  # Korean face in official Noto CJK TTC
+        ss = subset.Subsetter()
+        ss.populate(text=characters)
+        ss.subset(ft)
+        gs = ft.getGlyphSet()
+        glyphs = {}
+        for glyph in ft.getGlyphOrder():
+            pen = TTGlyphPen(None)
+            gs[glyph].draw(Cu2QuPen(pen, 1, reverse_direction=True))
+            glyphs[glyph] = pen.glyph()
+        del ft['CFF ']
+        ft.sfntVersion = '\x00\x01\x00\x00'
+        ft['glyf'] = newTable('glyf')
+        ft['glyf'].glyphs = glyphs
+        ft['loca'] = newTable('loca')
+        for attr in ('maxZones maxTwilightPoints maxStorage maxFunctionDefs '
+                     'maxInstructionDefs maxStackElements maxSizeOfInstructions '
+                     'maxComponentElements maxComponentDepth').split():
+            setattr(ft['maxp'], attr, 0)
+        ft['maxp'].tableVersion = 65536
+        ft['maxp'].maxZones = 1
+        # CFF-derived metrics must be recalculated for the new glyf outlines.
+        font_path = Path(font_temp.name) / (name + '.ttf')
+        ft.save(font_path)
+        pdfmetrics.registerFont(TTFont(name, str(font_path)))
+    print('Noto CJK fallback: check line widths and appearance against the approved template.')
 
 WIDTH, HEIGHT = 540, 696
 PAPER = '#FAF8F2'
@@ -26,9 +74,19 @@ LEFT, RIGHT = 44, 496
 DETAIL = 145
 
 output = ROOT / 'outputs'
-watermark = '--watermark' in sys.argv[1:]
+parser = argparse.ArgumentParser(description='Render the copied 35th-colloquium source template.')
+parser.add_argument('--watermark', action='store_true')
+parser.add_argument('--output-dir', type=Path, help='New destination separate from the logo assets')
+parser.add_argument('--png', action='store_true', help='Also render a 1080 × 1392 preview')
+args = parser.parse_args()
+watermark = args.watermark
+destination = args.output_dir or output
+destination.mkdir(parents=True, exist_ok=True)
 filename = 'colloquium-35-watermark.pdf' if watermark else 'colloquium-35-poster.pdf'
-canvas = Canvas(str(output / filename), pagesize=(WIDTH, HEIGHT))
+pdf_path = destination / filename
+if args.output_dir and (pdf_path.exists() or (args.png and pdf_path.with_suffix('.png').exists())):
+    raise FileExistsError(pdf_path)
+canvas = Canvas(str(pdf_path), pagesize=(WIDTH, HEIGHT))
 canvas.setTitle('제35회 콜로키움')
 canvas.setFillColor(HexColor(PAPER))
 canvas.rect(0, 0, WIDTH, HEIGHT, fill=1, stroke=0)
@@ -60,6 +118,13 @@ def write(value, x, y, size, face='Body', color=INK):
     assert all(glyphs.get(ord(character)) for character in value), (
         face, [character for character in value if not glyphs.get(ord(character))]
     )
+    if fallback:
+        width = pdfmetrics.stringWidth(value, face, size)
+        if width and x + width > RIGHT + 0.5:
+            reduced = size * (RIGHT - x) / width
+            if reduced < size * 0.9:
+                raise ValueError(f'Fallback font requires reflow: {value}')
+            size = reduced
     end = x + pdfmetrics.stringWidth(value, face, size)
     assert end <= RIGHT + 0.5, (value, end)
     canvas.setFillColor(HexColor(color))
@@ -155,3 +220,9 @@ for filename, x, center_y, height in [
 
 canvas.showPage()
 canvas.save()
+
+if args.png:
+    import pymupdf
+    with pymupdf.open(pdf_path) as doc:
+        doc[0].get_pixmap(matrix=pymupdf.Matrix(2, 2), alpha=False).save(pdf_path.with_suffix('.png'))
+font_temp.cleanup()

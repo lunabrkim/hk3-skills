@@ -38,7 +38,7 @@ N=col('293F69');I=col('202A25');G=col('46544B');L=col('BCC7D8');K=col('FAF8F2')
 fonts={}
 characters = json.dumps(cfg,ensure_ascii=False) + Path(__file__).read_text(encoding='utf8') + '0123456789'
 for k, family in zip('RBT',['SansCJK-Regular','SansCJK-Bold','SerifCJK-Bold']):
-    path = Path(local(cfg.get('font_dir','/usr/share/fonts/opentype/noto'))) / ('Noto'+family+'.ttc')
+    path = Path(local(cfg.get('font_dir',os.environ.get('HK3_FONT_DIR','/usr/share/fonts/opentype/noto')))) / ('Noto'+family+'.ttc')
     font = TTFont(path,fontNumber=1)
     font.save(k+'.otf')
     ft = subset.load_font(k+'.otf',subset.Options())

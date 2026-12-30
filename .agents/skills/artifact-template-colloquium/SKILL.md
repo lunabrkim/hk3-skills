@@ -10,7 +10,7 @@ Create a publication-ready Korean colloquium poster using the approved 35th coll
 ## Source files
 
 - `artifact-template.json` identifies the canonical PNG and gallery preview. Keep both unchanged.
-- `assets/layout/work/colloquium-poster.py` is the ReportLab source for the approved layout. Copy the layout directory to the task workspace before changing or executing the source. Its bundled preview supplies the reference artwork, and its `outputs` folder supplies the two approved organizer logos.
+- `assets/layout/work/colloquium-poster.py` is the ReportLab source for the approved layout. Copy the layout directory to the task workspace before changing or executing the source. Copy it outside the public checkout; do not commit event-specific source or outputs. Its bundled preview supplies the reference artwork, and its `outputs` folder supplies the two approved organizer logos.
 - `assets/approved-poster.pdf` is the typeset PDF reference.
 
 ## Layout
@@ -28,3 +28,10 @@ Create a publication-ready Korean colloquium poster using the approved 35th coll
 1. Use the current event information for the edition, topic, time, venue, moderator, speakers, affiliations, presentation titles, discussion and organizers. Keep exact title wording and script. Base any slot calculations only on timings the user supplies or confirms. Keep example event information out of new posters.
 2. Reuse the bundled ReportLab layout to typeset selectable, accurately spelled text, and use the supplied images and logos as source assets. For new artwork, replace the reference screenshot crop in the copied renderer with proportional placements of the supplied files at the same scale and position. Keep the background restrained. Adjust row spacing to the current program rather than cramming content into fixed slots. If the user changes the layout explicitly, follow that request.
 3. Export a shareable PNG and a single-page PDF. The approved reference is 1080 × 1392 pixels at shared-image size. Render and visually inspect the full poster and a phone-width preview. Check text, names, schedule, book-title brackets, photo crop, and logo placement. Deliver the final PNG and PDF in the task output folder.
+
+
+## Linux / Codex Cloud
+
+At repository setup time run `bash scripts/setup-cloud.sh`; use the prepared `.venv/bin/python` or compatible Python. The renderer prefers the approved Windows fonts if present; otherwise it embeds Korean Noto CJK fonts (override the directory with `HK3_FONT_DIR`). The Linux typefaces will not match the Windows reference pixel-for-pixel. Check all line widths and glyphs, including uncommon Han and Greek characters, and reflow if necessary; do not silently change a title or substitute missing characters.
+
+The bundled source is a 35th-event example, not a generic event generator. Copy the entire layout privately, replace all event facts and photo sources, and run the edited copy with `--output-dir /absolute/private/result-directory --png`. Rename the output files to the current event; the example source defaults to the 35th filenames. Never run it in the repo for a new event. Do not commit or open a PR for event inputs, edited template copies, or outputs. See the root README for mobile cloud usage.
